@@ -1,0 +1,120 @@
+﻿@page "/"
+@using Service
+@using Models
+@using Pages
+@rendermode InteractiveServer
+
+
+
+
+<PageTitle>Tasks</PageTitle>
+
+<style>
+    .backlog-blue {
+        background-color: #e0f7fa;
+        padding: 15px; 
+        border-radius: 5px;
+    }
+
+    .doing-yellow{
+        background-color: #feff8b;
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    .done-green{
+        background-color: #6ae280;
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    .createTask-buttonPos{
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+
+        z-index: 1000;
+    }
+
+    .circular-action-button{
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+
+        border: none;
+        background-color: aqua;
+        
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        /* Ensures the icon/text is visible */
+        font-size: 24px;
+        /* Smooth transition for hover effects */
+        transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+        cursor: pointer;
+    }
+
+</style>
+
+<div>
+    <PopUp IsVisible="@IsVisible" OnClose="ClosePopup" />
+
+    <div class="row">
+    <!-- Backlog Column -->
+    <div class="col backlog-blue rounded p-5 mx-3">
+        <h3>Backlog</h3>
+
+        @foreach (var task in Memory.taskItems)
+        {
+            if (task.TaskItemStatus == Models.TaskItemStatus.Backlog)
+            {
+                <div class="task-card">
+                    <h4>@task.Title</h4>
+                    <p>@task.Description</p>
+                </div>
+            }
+        }
+    </div>
+
+    <!-- Doing Column -->
+    <div class="col doing-yellow rounded p-5 mx-3">
+        <h3>Doing</h3>
+
+        @foreach (var task in Memory.taskItems)
+        {
+            if (task.TaskItemStatus == Models.TaskItemStatus.Doing)
+            {
+                <div class="task-card">
+                    <h4>@task.Title</h4>
+                    <p>@task.Description</p>
+                </div>
+            }
+        }
+    </div>
+
+    <!-- Done Column -->
+    <div class="col done-green rounded p-5 mx-3">
+        <h3>Done</h3>
+
+        @foreach (var task in Memory.taskItems)
+        {
+            if (task.TaskItemStatus == Models.TaskItemStatus.Done)
+            {
+                <div class="task-card">
+                    <h4>@task.Title</h4>
+                    <p>@task.Description</p>
+                </div>
+            }
+        }
+    </div>
+    </div>
+
+    <div class="createTask-buttonPos">
+        <button class="circular-action-button" @onclick="NewTaskWindow">
+            +
+        </button>
+    </div>
+</div>
+
+

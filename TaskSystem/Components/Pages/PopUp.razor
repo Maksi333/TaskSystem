@@ -1,0 +1,44 @@
+﻿@if (IsVisible)
+{
+    <div class="Popup-Overlay" @onclick="Close">
+        <div class="Popup-Content" @onclick:stopPropagation>
+            <h1>Hello I'm popping up 🎉</h1>
+        </div>
+    </div>
+}
+
+
+@code {
+    [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private async Task Close()
+    {
+        await OnClose.InvokeAsync();
+    }
+}
+
+<style>
+    .Popup-Overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.5); /* dark background */
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999; /* THIS puts it above everything */
+    }
+
+    .Popup-Content {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        min-width: 300px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+</style>
